@@ -1,0 +1,111 @@
+Got it! You want to build a text summarizer in Replit that:
+
+✅ Uses pretrained transformer models (like BART)
+
+✅ Uses a few traditional machine learning algorithms (e.g. TextRank, TF-IDF-based)
+
+✅ Does not require any API key
+
+✅ Runs inside Replit
+
+✅ Includes a simple text input/output in the terminal
+
+🔥 Here’s a full prompt you can send to Replit’s AI agent:
+Prompt Start
+
+I want to build a text summarizer in Python that runs on Replit without using any API keys. The app should:
+
+Accept long text input from the user via terminal
+
+Provide a summary using:
+
+✅ A transformer-based ML model (like BART or T5)
+
+✅ A traditional ML algorithm (like TextRank or TF-IDF-based extractive summarization)
+
+Let the user choose which method to use
+
+Show the summarized output in the terminal
+
+Include necessary error handling
+
+Work without any external API or paid service
+
+🔧 Step-by-step Instructions
+Step 1: Install necessary libraries
+In your Replit environment, install these:
+
+python
+Copy
+Edit
+!pip install transformers torch sumy nltk
+Also include:
+
+python
+Copy
+Edit
+import nltk
+nltk.download('punkt')
+Step 2: Import the libraries
+python
+Copy
+Edit
+from transformers import pipeline
+from sumy.parsers.plaintext import PlaintextParser
+from sumy.nlp.tokenizers import Tokenizer
+from sumy.summarizers.text_rank import TextRankSummarizer
+import nltk
+Step 3: Set up both summarization methods
+Method 1: Transformer-based summarizer
+python
+Copy
+Edit
+transformer_summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+Method 2: TextRank Extractive summarizer
+python
+Copy
+Edit
+def textrank_summary(text, sentence_count=3):
+    parser = PlaintextParser.from_string(text, Tokenizer("english"))
+    summarizer = TextRankSummarizer()
+    summary = summarizer(parser.document, sentence_count)
+    return " ".join(str(sentence) for sentence in summary)
+Step 4: Ask user for text and method
+python
+Copy
+Edit
+print("Welcome to the Text Summarizer!")
+print("Paste or type in your long text:")
+text = input("\nYour text:\n")
+
+print("\nChoose summarization method:")
+print("1 - Transformer-based (BART model)")
+print("2 - Extractive (TextRank algorithm)")
+method = input("Enter 1 or 2: ")
+Step 5: Run selected summarization method
+python
+Copy
+Edit
+if method == "1":
+    print("\nGenerating summary using BART...")
+    summary = transformer_summarizer(text, max_length=130, min_length=30, do_sample=False)
+    print("\nSummary:\n", summary[0]['summary_text'])
+
+elif method == "2":
+    print("\nGenerating summary using TextRank...")
+    summary = textrank_summary(text)
+    print("\nSummary:\n", summary)
+
+else:
+    print("Invalid selection. Please enter 1 or 2.")
+✅ Final Notes:
+Works without any API key
+
+Replit may have RAM limitations, so BART might throw memory errors. If that happens, replace BART with a smaller model like:
+
+python
+Copy
+Edit
+pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
+You can add more algorithms later, like LSA or TF-IDF-based extractive methods (e.g. sklearn + nltk)
+
